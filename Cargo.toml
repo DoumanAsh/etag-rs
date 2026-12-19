@@ -14,7 +14,7 @@ documentation = "https://docs.rs/etag/"
 readme = "README.md"
 
 [dependencies.xxhash-rust]
-version = "0.8.6"
+version = "0.8.21"
 features = ["const_xxh3", "xxh3"]
 
 [dependencies]
