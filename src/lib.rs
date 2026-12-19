@@ -186,7 +186,9 @@ impl EntityTag {
         let mut idx = 0;
         let mut storage_end = storage_len - 1;
         while idx < storage_end {
-            storage.swap(idx, storage_end);
+            let temp = storage[idx];
+            storage[idx] = storage[storage_end];
+            storage[storage_end] = temp;
             idx += 1;
             storage_end -= 1;
         }
@@ -209,7 +211,9 @@ impl EntityTag {
         idx = first_part_cursor;
         storage_end = storage_len - 1;
         while idx < storage_end {
-            storage.swap(idx, storage_end);
+            let temp = storage[idx];
+            storage[idx] = storage[storage_end];
+            storage[storage_end] = temp;
             idx += 1;
             storage_end -= 1;
         }
