@@ -238,6 +238,27 @@ impl EntityTag {
         }
     }
 
+    /// Creates strong EntityTag by hashing provided iterator of bytes.
+    ///
+    /// ## Format:
+    ///
+    /// `<len>-<hash>`
+    pub fn from_data_chunks<'a>(bytes: impl Iterator<Item = &'a [u8]>) -> Self {
+        let mut len = 0usize;
+        let mut hasher = xxhash_rust::xxh3::Xxh3Default::new();
+        for chunk in bytes {
+            hasher.update(chunk);
+            len = len.saturating_add(chunk.len());
+        }
+        let mut tag = Buffer::new();
+        let _ = write!(tag, "{}-{}", len, hasher.digest128());
+
+        Self {
+            weak: false,
+            tag
+        }
+    }
+
     /// Get the tag.
     pub fn tag(&self) -> &str {
         self.tag.as_str()

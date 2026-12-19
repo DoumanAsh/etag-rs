@@ -43,6 +43,8 @@ fn test_etag_from_data() {
     let const_big = EntityTag::const_from_data(BIG);
     let very_big = EntityTag::from_data(VERY_BIG);
     let const_very_big = EntityTag::const_from_data(VERY_BIG);
+    let big_chunked = EntityTag::from_data_chunks([&BIG[..5], &BIG[5..]].into_iter());
+    let very_big_chunked = EntityTag::from_data_chunks([&VERY_BIG[..5], &VERY_BIG[5..]].into_iter());
 
     assert_eq!(zero, const_zero);
     assert_eq!(zero, zero_two);
@@ -53,7 +55,9 @@ fn test_etag_from_data() {
     assert_eq!(first_two, const_first_two);
     assert_eq!(second, const_second);
     assert_eq!(big, const_big);
+    assert_eq!(big, big_chunked);
     assert_eq!(very_big, const_very_big);
+    assert_eq!(very_big, very_big_chunked);
 }
 
 #[test]
