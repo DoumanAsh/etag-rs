@@ -1,7 +1,7 @@
 etag-rs
 ====================
 
-![Build](https://github.com/DoumanAsh/etag-rs/workflows/Rust/badge.svg?branch=master)
+[![Rust](https://github.com/DoumanAsh/etag-rs/actions/workflows/rust.yml/badge.svg)](https://github.com/DoumanAsh/etag-rs/actions/workflows/rust.yml)
 [![Crates.io](https://img.shields.io/crates/v/etag.svg)](https://crates.io/crates/etag)
 [![Docs.rs](https://docs.rs/etag/badge.svg)](https://docs.rs/etag)
 

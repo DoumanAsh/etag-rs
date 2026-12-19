@@ -1,36 +1,28 @@
 name: Rust
 
-on: [push, pull_request]
+on:
+  push:
+    paths:
+      - '.github/workflows/rust.yml'
+      - '**.rs'
+      - '**.toml'
+    branches:
+      - master
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/rust.yml'
+      - '**.rs'
+      - '**.toml'
+    branches:
+      - '**'
 
 jobs:
   build:
-
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      matrix:
-        os: [ubuntu-latest]
-
-    steps:
-    - uses: actions/checkout@v1
-
-    - name: Install Rust Unix
-      if: runner.os != 'Windows'
-      run: |
-        if rustup --version >/dev/null 2>&1; then
-            rustup update
-        else
-             curl https://sh.rustup.rs -sSf | sh -s -- -y --profile minimal --default-toolchain stable
-             echo ::add-path::$HOME/.cargo/bin
-        fi
-
-    - name: Rust version
-      run: |
-        cargo --version
-        rustc --version
-
-    - name: Check no_std
-      run: cargo check
-
-    - name: Test All
-      run: cargo test --features std
+    if: github.event.pull_request.draft == false
+    uses: DoumanAsh/douman-ci/.github/workflows/rust.yml@master
+    with:
+      cargo-features: "std"
+      cargo-no-features: true
+      min-rustc-version: "1.85.0"
+      miri: true

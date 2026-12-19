@@ -2,6 +2,7 @@ extern crate etag;
 
 use etag::EntityTag;
 
+#[cfg_attr(miri, ignore)]
 #[cfg(feature = "std")]
 #[test]
 fn test_from_file_meta() {

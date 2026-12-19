@@ -6,8 +6,8 @@ description = "Simple ETag calculation implementation"
 license = "BSL-1.0"
 keywords = ["http", "etag"]
 categories = ["no-std"]
-edition = "2018"
-
+edition = "2024"
+rust-version = "1.85.0"
 repository = "https://github.com/DoumanAsh/etag-rs"
 documentation = "https://docs.rs/etag/"
 

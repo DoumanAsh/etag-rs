@@ -19,6 +19,7 @@
 //! ```
 
 #![no_std]
+#![allow(clippy::style)]
 #![deny(warnings)]
 
 #[cfg(feature = "std")]
@@ -147,6 +148,7 @@ impl EntityTag {
     /// `[modified-]<len>`
     pub fn from_file_meta(metadata: &std::fs::Metadata) -> Self {
         let mut tag = Buffer::new();
+        //1797082676.194996209
         let _ = match metadata.modified().map(|modified| modified.duration_since(std::time::UNIX_EPOCH).expect("Modified is earlier than time::UNIX_EPOCH!")) {
             Ok(modified) => write!(tag, "{}.{}-{}", modified.as_secs(), modified.subsec_nanos(), metadata.len()),
             _ => write!(tag, "{}", metadata.len())
@@ -184,9 +186,7 @@ impl EntityTag {
         let mut idx = 0;
         let mut storage_end = storage_len - 1;
         while idx < storage_end {
-            let temp = storage[idx];
-            storage[idx] = storage[storage_end];
-            storage[storage_end] = temp;
+            storage.swap(idx, storage_end);
             idx += 1;
             storage_end -= 1;
         }
@@ -209,9 +209,7 @@ impl EntityTag {
         idx = first_part_cursor;
         storage_end = storage_len - 1;
         while idx < storage_end {
-            let temp = storage[idx];
-            storage[idx] = storage[storage_end];
-            storage[storage_end] = temp;
+            storage.swap(idx, storage_end);
             idx += 1;
             storage_end -= 1;
         }
@@ -307,17 +305,17 @@ impl core::str::FromStr for EntityTag {
 
     fn from_str(text: &str) -> Result<EntityTag, ParseError> {
         let len = text.len();
-        let slice = &text[..];
+        let mut slice = text;
 
         if !slice.ends_with('"') || len < 2 {
             return Err(ParseError::InvalidFormat);
         }
 
         if slice.starts_with('"') {
-            let slice = &slice[1..len-1];
+            slice = &slice[1..len-1];
             EntityTag::checked_strong(slice)
         } else if len >= 4 && slice.starts_with("W/\"") {
-            let slice = &slice[3..len-1];
+            slice = &slice[3..len-1];
             EntityTag::checked_weak(slice)
         } else {
             Err(ParseError::InvalidFormat)
@@ -332,10 +330,10 @@ mod tests {
     #[test]
     fn assert_buffer_fits() {
         assert_eq!(core::mem::size_of::<EntityTag>(), 64);
-        let expected = std::format!("{0}.{0}-{0}", u64::max_value());
+        let expected = std::format!("{0}.{0}-{0}", u64::MAX);
         let res = Buffer::from_str_checked(&expected).expect("To fit");
         assert_eq!(expected.as_str(), res);
-        let expected = std::format!("{0}-{1}", u64::max_value(), u128::max_value());
+        let expected = std::format!("{0}-{1}", u64::MAX, u128::MAX);
         let res = Buffer::from_str_checked(&expected).expect("To fit");
         assert_eq!(expected.as_str(), res);
     }
