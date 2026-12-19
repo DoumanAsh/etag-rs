@@ -1,6 +1,6 @@
 [package]
 name = "etag"
-version = "4.0.0"
+version = "4.1.0"
 authors = ["Douman <douman@gmx.se>"]
 description = "Simple ETag calculation implementation"
 license = "BSL-1.0"
@@ -10,7 +10,6 @@ edition = "2021"
 rust-version = "1.64.0"
 repository = "https://github.com/DoumanAsh/etag-rs"
 documentation = "https://docs.rs/etag/"
-
 readme = "README.md"
 
 [dependencies.xxhash-rust]
