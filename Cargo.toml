@@ -11,6 +11,12 @@ rust-version = "1.64.0"
 repository = "https://github.com/DoumanAsh/etag-rs"
 documentation = "https://docs.rs/etag/"
 readme = "README.md"
+include = [
+    "**/*.rs",
+    "Cargo.toml",
+    "README.md",
+    "LICENSE",
+]
 
 [dependencies.xxhash-rust]
 version = "0.8.21"
