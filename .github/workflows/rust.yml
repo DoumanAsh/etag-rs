@@ -22,7 +22,7 @@ jobs:
     if: github.event.pull_request.draft == false
     uses: DoumanAsh/douman-ci/.github/workflows/rust.yml@master
     with:
-      cargo-features: "std"
+      cargo-features: "std,http"
       cargo-no-features: true
       min-rustc-version: "1.64.0"
       miri: true

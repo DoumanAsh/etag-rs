@@ -22,11 +22,20 @@ include = [
 version = "0.8.21"
 features = ["const_xxh3", "xxh3"]
 
+[dependencies.http]
+version = "1"
+optional = true
+
+[dependencies.bytes]
+version = "1"
+optional = true
+
 [dependencies]
 str-buf = "3"
 
 [features]
 std = []
+http = ["dep:http", "dep:bytes"]
 
 [package.metadata.docs.rs]
-features = ["std"]
+features = ["std", "http"]
