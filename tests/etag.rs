@@ -133,3 +133,21 @@ fn test_etag_parse_failures() {
     assert!("unmatched-dquotes2\"".parse::<EntityTag>().is_err());
     assert!("matched-\"dquotes\"".parse::<EntityTag>().is_err());
 }
+
+#[cfg(feature = "http")]
+#[test]
+fn should_convert_to_http_header_correctly() {
+    use http::HeaderValue;
+
+    let weak = EntityTag::new(true, "test");
+    let strong = EntityTag::new(false, "test");
+
+    let converted_weak_header: HeaderValue = (&weak).into();
+    let converted_strong_header: HeaderValue = (&strong).into();
+
+    let expected_weak_header: HeaderValue = weak.to_string().parse().unwrap();
+    let expected_strong_header: HeaderValue = strong.to_string().parse().unwrap();
+
+    assert_eq!(converted_weak_header, expected_weak_header);
+    assert_eq!(converted_strong_header, expected_strong_header);
+}

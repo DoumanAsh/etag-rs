@@ -28,6 +28,9 @@ extern crate std;
 use core::mem;
 use core::fmt::{self, Write};
 
+#[cfg(feature = "http")]
+mod http;
+
 type Buffer = str_buf::StrBuf::<62>;
 
 /// An entity tag, defined in [RFC7232](https://tools.ietf.org/html/rfc7232#section-2.3)
@@ -293,14 +296,14 @@ impl EntityTag {
 }
 
 impl fmt::Display for EntityTag {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
         if self.weak {
-            f.write_str("W/")?;
+            fmt.write_str("W/")?;
         }
 
-        f.write_char('"')?;
-        f.write_str(self.tag.as_str())?;
-        f.write_char('"')
+        fmt.write_char('"')?;
+        fmt.write_str(self.tag.as_str())?;
+        fmt.write_char('"')
     }
 }
 

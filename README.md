@@ -10,6 +10,7 @@ Simple EntityTag implementation.
 # Features
 
 - `std` - Add `EntityTag::from_file_meta` in order to generate ETag using file's metadata.
+- `http` - Add `From<EntityTag> for http::HeaderValue` to provide safe and efficient conversion to header value.
 
 # Usage
 
